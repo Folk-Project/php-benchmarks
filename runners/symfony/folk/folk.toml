@@ -1,0 +1,11 @@
+[server]
+shutdown_timeout = "10s"
+
+[workers]
+script = "vendor/folk/symfony/bin/folk-server"
+count = 4
+max_jobs = 100000
+
+[http]
+listen = "0.0.0.0:8080"
+access_log = false

@@ -1,0 +1,61 @@
+version: "3.9"
+
+networks:
+  bench:
+    driver: bridge
+
+x-app-limits: &app-limits
+  deploy:
+    resources:
+      limits:
+        cpus: "${BENCH_CPUS:-2}"
+        memory: "${BENCH_MEMORY:-512m}"
+
+# ═══════════════════════════════════════════════════════════════════
+#  SYMFONY
+# ═══════════════════════════════════════════════════════════════════
+services:
+
+  symfony-folk:
+    profiles: [symfony-folk, symfony, all]
+    build:
+      context: .
+      dockerfile: runners/symfony/folk/Dockerfile
+    <<: *app-limits
+    networks: [bench]
+    environment:
+      WORKERS: "${WORKERS:-4}"
+
+  symfony-swoole:
+    profiles: [symfony-swoole, symfony, all]
+    build:
+      context: .
+      dockerfile: runners/symfony/swoole/Dockerfile
+    <<: *app-limits
+    networks: [bench]
+    environment:
+      WORKERS: "${WORKERS:-4}"
+
+  symfony-franken:
+    profiles: [symfony-franken, symfony, all]
+    build:
+      context: .
+      dockerfile: runners/symfony/franken/Dockerfile
+    <<: *app-limits
+    networks: [bench]
+    environment:
+      WORKERS: "${WORKERS:-4}"
+
+  symfony-roadrunner:
+    profiles: [symfony-roadrunner, symfony, all]
+    build:
+      context: .
+      dockerfile: runners/symfony/roadrunner/Dockerfile
+    <<: *app-limits
+    networks: [bench]
+    environment:
+      WORKERS: "${WORKERS:-4}"
+
+  # ─────────────────────────────────────────────────────────────────
+  # TODO: laravel-*, spiral-*, yii3-*
+  # ─────────────────────────────────────────────────────────────────

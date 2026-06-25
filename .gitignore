@@ -1,0 +1,14 @@
+# Benchmark result files (multi-GB NDJSON, not tracked)
+bench/results/*.json
+
+# Vendor directories
+apps/*/vendor/
+apps/*/composer.lock
+
+# Runtime / cache
+apps/*/var/
+apps/*/runtime/
+apps/*/storage/
+
+# Docker build cache
+.docker/
