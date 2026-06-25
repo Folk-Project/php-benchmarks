@@ -11,7 +11,7 @@
 #   ./bench.sh symfony folk ping        # single scenario
 #
 # Env overrides:
-#   WORKERS=4  BENCH_CPUS=2  BENCH_MEMORY=512m  VUS=50  DURATION=30s
+#   WORKERS=4  BENCH_CPUS=2  BENCH_MEMORY=1g  VUS=50  DURATION=30s
 
 set -euo pipefail
 
@@ -25,7 +25,7 @@ SCENARIO="${3:-all}"
 
 WORKERS="${WORKERS:-4}"
 BENCH_CPUS="${BENCH_CPUS:-2}"
-BENCH_MEMORY="${BENCH_MEMORY:-512m}"
+BENCH_MEMORY="${BENCH_MEMORY:-1g}"
 VUS="${VUS:-50}"
 DURATION="${DURATION:-30s}"
 NETWORK="bench-net"

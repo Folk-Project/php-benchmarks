@@ -3,7 +3,6 @@ bench/results/*.json
 
 # Vendor directories
 apps/*/vendor/
-apps/*/composer.lock
 
 # Runtime / cache
 apps/*/var/
