@@ -1,4 +1,4 @@
-FROM php:8.4-zts
+FROM php:8.4
 
 RUN apt-get update && apt-get install -y unzip curl git \
     && rm -rf /var/lib/apt/lists/* \
@@ -14,7 +14,7 @@ WORKDIR /app
 
 COPY apps/spiral/ .
 
-RUN composer require folk/sdk:"^0.3" folk/spiral:"^0.1" \
+RUN composer require folk/sdk:"^0.4" folk/spiral:"^0.2" \
         --no-interaction --update-no-dev --optimize-autoloader \
     && composer install --no-dev --optimize-autoloader --no-interaction
 

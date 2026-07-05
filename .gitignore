@@ -1,5 +1,6 @@
 # Benchmark result files (multi-GB NDJSON, not tracked)
 bench/results/*.json
+bench/results/*.log
 
 # Vendor directories
 apps/*/vendor/

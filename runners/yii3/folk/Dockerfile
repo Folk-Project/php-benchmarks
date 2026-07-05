@@ -1,4 +1,4 @@
-FROM php:8.4-zts
+FROM php:8.4
 
 RUN apt-get update && apt-get install -y \
     unzip curl git \
@@ -15,7 +15,9 @@ WORKDIR /app
 
 COPY apps/yii3/ .
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN composer require folk/sdk:"^0.4" folk/yii3:"^0.2" \
+        --no-interaction --update-no-dev --optimize-autoloader \
+    && composer install --no-dev --optimize-autoloader --no-interaction
 
 COPY runners/yii3/folk/folk-server.php /app/folk-server.php
 COPY runners/yii3/folk/folk.toml /app/folk.toml

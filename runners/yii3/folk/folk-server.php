@@ -9,11 +9,6 @@ if (!function_exists('folk_version')) {
     exit(1);
 }
 
-if (!folk_is_worker_thread()) {
-    $server = new \Folk\Server($argv[1] ?? 'folk.toml');
-    $server->start();
-}
-
 $container = require __DIR__ . '/src/bootstrap.php';
 
 \Folk\Yii3\FolkBootstrap::register($container);
@@ -38,4 +33,6 @@ $loop->registerResetter(new class ($currentRoute) implements \Folk\Sdk\Reset\Res
     }
 });
 
-$loop->run();
+// Fork-after-warm (NTS): install the dispatch fn, then fork workers + supervise.
+$server = new \Folk\Server($argv[1] ?? 'folk.toml');
+$server->serveForked($loop->prepareDispatch());

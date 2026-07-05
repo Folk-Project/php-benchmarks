@@ -1,4 +1,4 @@
-FROM php:8.4-zts
+FROM php:8.4
 
 RUN apt-get update && apt-get install -y \
     unzip curl git \
@@ -15,7 +15,9 @@ WORKDIR /app
 
 COPY apps/symfony/ .
 
-RUN composer install --no-dev --optimize-autoloader --no-interaction
+RUN composer require folk/sdk:"^0.4" folk/symfony:"^0.2" \
+        --no-interaction --update-no-dev --optimize-autoloader \
+    && composer install --no-dev --optimize-autoloader --no-interaction
 
 COPY runners/symfony/folk/folk.toml /app/folk.toml
 COPY runners/symfony/folk/docker-entrypoint.sh /docker-entrypoint.sh

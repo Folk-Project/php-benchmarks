@@ -1,4 +1,4 @@
-FROM php:8.4-zts
+FROM php:8.4
 
 RUN apt-get update && apt-get install -y unzip curl git \
     && rm -rf /var/lib/apt/lists/*
@@ -13,7 +13,7 @@ WORKDIR /app
 
 COPY apps/laravel/ .
 
-RUN composer require folk/sdk:"^0.3" folk/laravel:"^0.3" \
+RUN composer require folk/sdk:"^0.4" folk/laravel:"^0.4" \
         --no-interaction --update-no-dev --optimize-autoloader \
     && composer install --no-dev --optimize-autoloader --no-interaction
 
