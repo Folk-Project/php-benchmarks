@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folk — PHP application server benchmarks</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#e2e8f0; --sub:#94a3b8; --border:#334155; --accent:#38bdf8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--text); font-family:system-ui,sans-serif; padding:2rem; max-width:760px; margin:0 auto; line-height:1.5; }
+  h1 { font-size:1.9rem; margin-bottom:.4rem; }
+  .sub { color:var(--sub); font-size:.95rem; margin-bottom:2rem; }
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:2rem 0; }
+  @media (max-width:600px){ .cards{ grid-template-columns:1fr; } }
+  a.card { display:block; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.4rem 1.5rem; text-decoration:none; color:var(--text); transition:border-color .15s, transform .15s; }
+  a.card:hover { border-color:var(--accent); transform:translateY(-2px); }
+  a.card h2 { font-size:1.15rem; margin-bottom:.35rem; }
+  a.card .tag { display:inline-block; font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--accent); margin-bottom:.6rem; }
+  a.card p { color:var(--sub); font-size:.85rem; }
+  .note { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.2rem 1.4rem; font-size:.88rem; color:var(--sub); }
+  .note b { color:var(--text); }
+  code { background:#0b1220; padding:.1rem .35rem; border-radius:5px; font-size:.82em; }
+  h3 { font-size:.95rem; margin:1.4rem 0 .5rem; color:var(--text); }
+  ul { margin-left:1.1rem; color:var(--sub); font-size:.86rem; }
+</style>
+</head>
+<body>
+  <h1>Folk — бенчмарки</h1>
+  <p class="sub">PHP application server на Rust. Сравнение runtime-модели <b>ZTS (потоки)</b> vs <b>NTS / fork-after-warm</b>, плюс Swoole / FrankenPHP / RoadRunner.</p>
+
+  <div class="cards">
+    <a class="card" href="report-nts.html">
+      <span class="tag">после · 0.2.x</span>
+      <h2>NTS · fork-after-warm →</h2>
+      <p>Процессная модель: master прогревает PHP и форкает воркеров. Изоляция краша, force-kill, recycle по памяти.</p>
+    </a>
+    <a class="card" href="report-zts.html">
+      <span class="tag">до · 0.1.x</span>
+      <h2>ZTS · потоки →</h2>
+      <p>Прежняя модель: все воркеры — потоки одного PHP-ZTS процесса. Общее адресное пространство.</p>
+    </a>
+  </div>
+
+  <div class="note">
+    <h3>Методология</h3>
+    <ul>
+      <li>Docker, лимиты на app-контейнер: <b>2 CPU · 1 GB · 4 воркера</b>.</li>
+      <li>Нагрузка: <b>k6</b>, 50 VUs, 30 s на сценарий, <b>контейнер-в-контейнер</b> по bridge-сети (без userland-прокси Docker Desktop — иначе прокси сам стал бы бутылочным горлышком).</li>
+      <li>Сценарии: <code>ping</code> (оверхед сервера+фреймворка), <code>cpu</code> (тугой цикл), <code>io</code> (блокирующий tempfile).</li>
+      <li>Все раннеры бьются одинаково — сравнение apples-to-apples. Абсолютные rps выше «интернет-реальных» (нет сетевой латентности), для сравнения раннеров это корректно.</li>
+      <li>Фреймворки: Laravel · Symfony · Spiral · Yii3. PHP 8.4, arm64.</li>
+    </ul>
+    <h3 style="margin-top:1.2rem">Итог перехода ZTS → NTS</h3>
+    <p>Скорость <b>на уровне ZTS</b> (дельты в пределах шума), а сверху — то, что было невозможно в потоковой модели: изоляция краша воркера, hard <code>exec_timeout</code> (force-kill) и recycle по <code>max_memory_mb</code>.</p>
+  </div>
+</body>
+</html>
